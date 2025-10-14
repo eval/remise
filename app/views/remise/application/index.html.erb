@@ -1,0 +1,63 @@
+<header>
+  <h1>🚂 Remise</h1>
+  <p class="subtitle">Your Rails Development Hub</p>
+</header>
+
+<div class="sections-grid">
+  <%- @config[:sections].each do |section_key, section| %>
+    <div class="section">
+      <div class="section-header">
+        <span class="section-emoji"><%= leading_emoji(section[:label]) %></span>
+        <h2 class="section-title"><%= strip_leading_emoji(section[:label]) %></h2>
+      </div>
+      <div class="links-list">
+        <% section[:items].each do |section_item_key, section_item| %>
+          <% if section_item[:paths].present? %>
+            <details class="link-item-expandable">
+              <summary>
+                <span class="link-emoji"><%= leading_emoji(section_item[:label]) %></span>
+                <div class="link-content">
+                  <div class="link-title"><%= strip_leading_emoji(section_item[:label]) %></div>
+                  <div class="link-url"><a
+                       href="<%= prefer_value(section_item[:url]) %>"
+                       target="_blank"
+                       onclick="event.stopPropagation()"
+                       title="<%= prefer_value(section_item[:url]) %>"
+                       ><%= prefer_formatted(section_item[:url]) %></a></div>
+                  <%# TODO dynamic stuff
+                    <div class="link-meta">v4.0.21 • 2025-07-01 by eval</div> %>
+                </div>
+              </summary>
+              <div class="sub-links">
+                <% section_item[:paths].each do |section_item_path_key, section_item_path| %>
+                  <a
+                      href="<%= prefer_value(section_item_path[:url]).start_with?("http") ? prefer_value(section_item_path[:url]) : prefer_value(section_item[:url]) + prefer_value(section_item_path[:url]) %>"
+                      title="<%= prefer_value(section_item_path[:url]) %>"
+                      target="_blank"
+                      class="sub-link"
+                      >
+                      <span class="sub-link-icon"><%= leading_emoji(section_item_path[:title]) %></span>
+                      <span class="sub-link-title"><%= strip_leading_emoji(section_item_path[:title]) %></span>
+                      <span class="sub-link-path"><%= prefer_formatted(section_item_path[:url]) %></span>
+                  </a>
+                <% end %>
+              </div>
+            </details>
+          <% else %>
+            <a href="<%= prefer_value(section_item[:url]) %>" 
+               class="link-item"
+               target="_blank"
+               title="<%= prefer_value(section_item[:url]) %>"
+               >
+               <span class="link-emoji"><%= leading_emoji(section_item[:label]) %></span>
+               <div class="link-content">
+                 <div class="link-title"><%= strip_leading_emoji(section_item[:label]) %></div>
+                 <div class="link-url"><%= prefer_formatted(section_item[:url]) %></div>
+               </div>
+            </a>
+          <% end %>
+        <% end %>
+      </div>
+      </div>
+    <%- end %>
+  </div>
