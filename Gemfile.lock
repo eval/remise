@@ -1,7 +1,8 @@
 PATH
   remote: .
   specs:
-    remise (0.2.0)
+    remise (0.3.0)
+      nero
       rails (>= 7.2.2.1)
 
 GEM
@@ -114,6 +115,8 @@ GEM
     marcel (1.1.0)
     mini_mime (1.1.5)
     minitest (5.26.0)
+    nero (0.6.0)
+      zeitwerk
     net-imap (0.5.12)
       date
       net-protocol
